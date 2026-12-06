@@ -14,7 +14,7 @@ import {
 import { Link } from 'react-router-dom';
 import Reveal from './Reveal';
 
-const githubUrl = 'https://github.com/#';
+const githubUrl = 'https://github.com/KycoKTpaKTopa';
 
 const projects = [
   {
@@ -244,7 +244,7 @@ export default function PortfolioDetails() {
           <Reveal delay={100}>
             <div className="mt-8 flex flex-wrap gap-3">
               <a
-                href="https://t.me/#"
+                href="https://t.me/kycoktpaktopa"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 rounded-full bg-ink px-5 py-3 text-sm font-semibold text-white transition-colors duration-200 hover:bg-black"
@@ -262,7 +262,7 @@ export default function PortfolioDetails() {
                 GitHub
               </a>
               <a
-                href="https://www.youtube.com"
+                href="https://www.youtube.com/@KycoKTpaKTopa"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 rounded-full border border-ink/20 bg-paper px-5 py-3 text-sm font-semibold text-ink transition-colors duration-200 hover:border-ink hover:bg-ink hover:text-white"
