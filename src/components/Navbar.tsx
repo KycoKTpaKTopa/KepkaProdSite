@@ -20,8 +20,10 @@ export default function Navbar() {
 
   return (
     <header
-      className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${
-        scrolled ? 'bg-paper/90 backdrop-blur border-b border-ink/10' : 'bg-transparent'
+      className={`fixed top-0 inset-x-0 z-50 border-b transition-all duration-300 ${
+        scrolled
+          ? 'bg-paper/90 backdrop-blur border-ink/10'
+          : 'bg-transparent border-transparent'
       }`}
     >
       <nav className="mx-auto flex max-w-5xl items-center justify-between gap-2 px-3 py-4 sm:px-8">
