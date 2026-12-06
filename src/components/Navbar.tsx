@@ -24,23 +24,25 @@ export default function Navbar() {
         scrolled ? 'bg-paper/90 backdrop-blur border-b border-ink/10' : 'bg-transparent'
       }`}
     >
-      <nav className="mx-auto flex max-w-5xl items-center justify-between px-5 py-4 sm:px-8">
-        <Link to="/" className="text-base font-extrabold tracking-tight">
+      <nav className="mx-auto flex max-w-5xl items-center justify-between gap-2 px-3 py-4 sm:px-8">
+        <Link to="/" className="whitespace-nowrap text-sm font-extrabold tracking-tight sm:text-base">
           kepka<span className="text-steel"> prod</span>
         </Link>
         <div className="flex items-center gap-1 sm:gap-2">
-          {links.map((link) => (
-            <Link
-              key={link.href}
-              to={{ pathname: '/', hash: link.href }}
-              className="rounded-full px-3 py-1.5 text-sm font-medium text-steel transition-colors duration-200 hover:bg-mist hover:text-ink sm:px-4"
-            >
-              {link.label}
-            </Link>
-          ))}
+          <div className="hidden items-center gap-1 sm:flex sm:gap-2">
+            {links.map((link) => (
+              <Link
+                key={link.href}
+                to={{ pathname: '/', hash: link.href }}
+                className="whitespace-nowrap rounded-full px-3 py-1.5 text-sm font-medium text-steel transition-colors duration-200 hover:bg-mist hover:text-ink sm:px-4"
+              >
+                {link.label}
+              </Link>
+            ))}
+          </div>
           <Link
             to="/details"
-            className={`rounded-full px-3 py-1.5 text-sm font-semibold transition-colors duration-200 sm:px-4 ${
+            className={`whitespace-nowrap rounded-full px-2.5 py-1.5 text-xs font-semibold transition-colors duration-200 sm:px-4 sm:text-sm ${
               location.pathname === '/details'
                 ? 'bg-ink text-white'
                 : 'bg-ink text-white hover:bg-black'
