@@ -8,17 +8,17 @@ const contactLinks = [
   {
     icon: Send,
     label: 'Telegram',
-    href: 'https://t.me/#',
+    href: 'https://t.me/@kycoktpaktopa',
   },
   {
     icon: Github,
     label: 'GitHub',
-    href: 'https://github.com/#',
+    href: 'https://github.com/KycoKTpaKTopa',
   },
   {
     icon: Mail,
     label: 'Email',
-    href: 'mailto:#',
+    href: 'mailto:tpaktopakycok@gmail.com',
   },
 ];
 
