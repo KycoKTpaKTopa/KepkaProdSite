@@ -8,7 +8,7 @@ const contactLinks = [
   {
     icon: Send,
     label: 'Telegram',
-    href: 'https://t.me/@kycoktpaktopa',
+    href: 'https://t.me/kycoktpaktopa',
   },
   {
     icon: Github,
