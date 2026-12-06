@@ -271,7 +271,7 @@ export default function PortfolioDetails() {
                 YouTube
               </a>
               <a
-                href="mailto:#"
+                href="mailto:tpaktopakycok@gmail.com"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 rounded-full border border-ink/20 bg-paper px-5 py-3 text-sm font-semibold text-ink transition-colors duration-200 hover:border-ink hover:bg-ink hover:text-white"
