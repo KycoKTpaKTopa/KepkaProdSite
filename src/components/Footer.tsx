@@ -1,21 +1,26 @@
-import { Github, Mail, Send } from 'lucide-react';
+import { Github, Mail, Send, Youtube } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
 const footerLinks = [
   {
     icon: Send,
     label: 'Telegram',
-    href: 'https://t.me/#',
+    href: 'https://t.me/kycoktpaktopa,
   },
   {
     icon: Github,
     label: 'GitHub',
-    href: 'https://github.com/#',
+    href: 'https://github.com/KycoKTpaKTopa',
+  },
+  {
+    icon: Youtube,
+    label: 'YouTube',
+    href: 'https://www.youtube.com/@KycoKTpaKTopa',
   },
   {
     icon: Mail,
     label: 'Email',
-    href: 'mailto:#',
+    href: 'mailto:tpaktopakycok@gmail.com',
   },
 ];
 
