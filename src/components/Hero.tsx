@@ -9,7 +9,7 @@ export default function Hero() {
           <div className="rounded-full bg-white p-2 shadow-[0_8px_30px_rgba(0,0,0,0.25)]">
             <div className="h-28 w-28 overflow-hidden rounded-full bg-mist sm:h-32 sm:w-32">
               <img
-                src="/avatar.jpg"
+                src={`${import.meta.env.BASE_URL}avatar.jpg`}
                 alt="Стикер-аватар Кепки"
                 className="h-full w-full object-cover"
               />
