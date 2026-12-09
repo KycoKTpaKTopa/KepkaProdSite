@@ -1,4 +1,5 @@
 import { ArrowDown, Send } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import Reveal from './Reveal';
 import PillarGrid from './ui/pillar-grid';
 
@@ -37,20 +38,20 @@ export default function Hero() {
 
         <Reveal delay={260}>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <a
-              href="#projects"
+            <Link
+              to="/projects"
               className="inline-flex w-fit items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-zinc-950 transition-all duration-200 hover:gap-3 hover:bg-zinc-200"
             >
               Смотреть проекты
               <ArrowDown className="h-4 w-4" />
-            </a>
-            <a
-              href="#contacts"
+            </Link>
+            <Link
+              to="/contacts"
               className="inline-flex w-fit items-center gap-2 rounded-full border border-white/15 bg-zinc-900/70 px-6 py-3 text-sm font-semibold text-zinc-50 transition-colors duration-200 hover:border-white/25 hover:bg-zinc-900"
             >
               Связаться
               <Send className="h-4 w-4" />
-            </a>
+            </Link>
           </div>
         </Reveal>
       </div>

@@ -1,15 +1,12 @@
-import { useEffect, useState } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 
 const links = [
-  { href: '#about', label: 'Обо мне' },
-  { href: '#projects', label: 'Проекты' },
-  { href: '#contacts', label: 'Контакты' },
+  { to: '/about', label: 'Обо мне' },
+  { to: '/projects', label: 'Проекты' },
+  { to: '/contacts', label: 'Контакты' },
 ];
 
 export default function Navbar() {
-  const location = useLocation();
-
   return (
     <header className="fixed top-0 inset-x-0 z-50 border-b border-white/5 bg-zinc-950/80 backdrop-blur-md">
       <nav className="mx-auto flex max-w-5xl items-center justify-between gap-2 px-6 py-4">
@@ -23,8 +20,8 @@ export default function Navbar() {
           <div className="hidden items-center gap-1 sm:flex sm:gap-2">
             {links.map((link) => (
               <Link
-                key={link.href}
-                to={{ pathname: '/', hash: link.href }}
+                key={link.to}
+                to={link.to}
                 className="whitespace-nowrap rounded-full px-3 py-1.5 text-sm font-medium text-zinc-400 transition-colors duration-200 hover:bg-white/10 hover:text-zinc-50 sm:px-4"
               >
                 {link.label}
