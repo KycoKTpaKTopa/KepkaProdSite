@@ -6,8 +6,8 @@ export default function Hero() {
   return (
     <section id="top" className="relative overflow-hidden bg-zinc-950">
       <PillarGrid className="absolute inset-0 h-full w-full" />
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-zinc-950 via-zinc-950/80 to-zinc-950/30" />
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-zinc-950 to-transparent" />
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-zinc-950 via-zinc-950/85 to-transparent" />
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-zinc-950 via-transparent to-transparent" />
 
       <div className="relative z-10 mx-auto max-w-5xl px-6 pb-24 pt-36 sm:pb-32 sm:pt-48">
         <Reveal>

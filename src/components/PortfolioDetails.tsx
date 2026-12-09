@@ -11,6 +11,8 @@ import {
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import Reveal from './Reveal';
+import PillarGrid from './ui/pillar-grid';
+import SpotlightCard from './ui/SpotlightCard';
 
 const githubUrl = 'https://github.com/KycoKTpaKTopa';
 
@@ -94,8 +96,11 @@ const achievements = [
 export default function PortfolioDetails() {
   return (
     <div className="bg-zinc-950">
-      <section className="pt-32 sm:pt-40">
-        <div className="mx-auto max-w-5xl px-6 pb-20 sm:pb-24">
+      <section className="relative overflow-hidden pt-32 sm:pt-40">
+        <PillarGrid className="absolute inset-0 h-full w-full" />
+        <div className="pointer-events-none absolute inset-0 bg-zinc-950/90" />
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-zinc-950 via-transparent to-transparent" />
+        <div className="relative z-10 mx-auto max-w-5xl px-6 pb-20 sm:pb-24">
           <Reveal>
             <Link
               to="/"
@@ -131,32 +136,34 @@ export default function PortfolioDetails() {
           <div className="mt-10 grid gap-6 md:grid-cols-2">
             {projects.map((project, index) => (
               <Reveal key={project.title} delay={70 + index * 60} className="h-full">
-                <article className="group flex h-full flex-col rounded-2xl border border-white/10 bg-zinc-900/70 p-6 transition-all duration-300 hover:-translate-y-1 hover:border-white/25 sm:p-7">
-                  <div className="flex items-start justify-between gap-4">
-                    <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-white/10 bg-zinc-950 text-zinc-50">
-                      <project.icon className="h-5 w-5" />
-                    </div>
-                    <span className="rounded-full border border-white/10 px-3 py-1 text-xs font-bold uppercase tracking-wider text-zinc-400">
-                      {project.category}
-                    </span>
-                  </div>
-                  <h3 className="mt-6 text-xl font-bold leading-snug text-zinc-50">
-                    {project.title}
-                  </h3>
-                  <p className="mt-3 flex-1 text-sm leading-relaxed text-zinc-400">
-                    {project.description}
-                  </p>
-                  <div className="mt-5 flex flex-wrap gap-2">
-                    {project.tags.map((tag) => (
-                      <span
-                        key={tag}
-                        className="rounded-full border border-white/10 bg-zinc-950/60 px-3 py-1.5 text-xs font-semibold text-zinc-400"
-                      >
-                        {tag}
+                <SpotlightCard className="h-full">
+                  <article className="flex h-full flex-col p-6 sm:p-7">
+                    <div className="flex items-start justify-between gap-4">
+                      <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-white/10 bg-zinc-950 text-zinc-50">
+                        <project.icon className="h-5 w-5" />
+                      </div>
+                      <span className="rounded-full border border-white/10 px-3 py-1 text-xs font-bold uppercase tracking-wider text-zinc-400">
+                        {project.category}
                       </span>
-                    ))}
-                  </div>
-                </article>
+                    </div>
+                    <h3 className="mt-6 text-xl font-bold leading-snug text-zinc-50">
+                      {project.title}
+                    </h3>
+                    <p className="mt-3 flex-1 text-sm leading-relaxed text-zinc-400">
+                      {project.description}
+                    </p>
+                    <div className="mt-5 flex flex-wrap gap-2">
+                      {project.tags.map((tag) => (
+                        <span
+                          key={tag}
+                          className="rounded-full border border-white/10 bg-zinc-950/60 px-3 py-1.5 text-xs font-semibold text-zinc-400"
+                        >
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
+                  </article>
+                </SpotlightCard>
               </Reveal>
             ))}
           </div>
@@ -171,21 +178,23 @@ export default function PortfolioDetails() {
               Обучение и направления практики
             </h2>
           </Reveal>
-          <div className="mt-10 grid gap-6 md:grid-cols-2">
+          <div className="mt-10 grid grid-cols-1 gap-4 md:grid-cols-3">
             {courses.map((course, index) => (
               <Reveal key={course.title} delay={70 + index * 70} className="h-full">
-                <article className="h-full rounded-2xl border border-white/10 bg-zinc-900/70 p-6 transition-all duration-300 hover:-translate-y-1 hover:border-white/25">
-                  <div className="flex items-center justify-between gap-4">
-                    <span className="rounded-full bg-white px-3 py-1 text-xs font-bold uppercase tracking-wider text-zinc-950">
-                      {course.status}
-                    </span>
-                    <span className="text-sm font-bold text-zinc-400">0{index + 1}</span>
-                  </div>
-                  <h3 className="mt-8 text-lg font-bold leading-snug text-zinc-50">
-                    {course.title}
-                  </h3>
-                  <p className="mt-3 text-sm leading-relaxed text-zinc-400">{course.description}</p>
-                </article>
+                <SpotlightCard className="h-full">
+                  <article className="h-full p-6">
+                    <div className="flex items-center justify-between gap-4">
+                      <span className="rounded-full bg-white px-3 py-1 text-xs font-bold uppercase tracking-wider text-zinc-950">
+                        {course.status}
+                      </span>
+                      <span className="text-sm font-bold text-zinc-400">0{index + 1}</span>
+                    </div>
+                    <h3 className="mt-8 text-lg font-bold leading-snug text-zinc-50">
+                      {course.title}
+                    </h3>
+                    <p className="mt-3 text-sm leading-relaxed text-zinc-400">{course.description}</p>
+                  </article>
+                </SpotlightCard>
               </Reveal>
             ))}
           </div>
@@ -203,15 +212,17 @@ export default function PortfolioDetails() {
           <div className="mt-10 grid gap-4 md:grid-cols-3">
             {achievements.map((achievement, index) => (
               <Reveal key={achievement.title} delay={70 + index * 70} className="h-full">
-                <article className="h-full rounded-2xl border border-white/10 bg-zinc-900/70 p-6 transition-all duration-300 hover:-translate-y-1 hover:border-white/25">
-                  <achievement.icon className="h-7 w-7 text-zinc-50" />
-                  <h3 className="mt-6 text-lg font-bold leading-snug text-zinc-50">
-                    {achievement.title}
-                  </h3>
-                  <p className="mt-3 text-sm leading-relaxed text-zinc-400">
-                    {achievement.description}
-                  </p>
-                </article>
+                <SpotlightCard className="h-full">
+                  <article className="h-full p-6">
+                    <achievement.icon className="h-7 w-7 text-zinc-50" />
+                    <h3 className="mt-6 text-lg font-bold leading-snug text-zinc-50">
+                      {achievement.title}
+                    </h3>
+                    <p className="mt-3 text-sm leading-relaxed text-zinc-400">
+                      {achievement.description}
+                    </p>
+                  </article>
+                </SpotlightCard>
               </Reveal>
             ))}
           </div>
@@ -244,7 +255,7 @@ export default function PortfolioDetails() {
                 href={githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-zinc-900/70 px-5 py-3 text-sm font-semibold text-zinc-50 transition-colors duration-200 hover:border-white/25 hover:bg-zinc-900"
+                className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-zinc-900/70 px-5 py-3 text-sm font-semibold text-zinc-50 transition-colors duration-300 hover:border-white hover:bg-white hover:text-zinc-950"
               >
                 <Github className="h-4 w-4" />
                 GitHub
@@ -253,7 +264,7 @@ export default function PortfolioDetails() {
                 href="https://www.youtube.com/@KycoKTpaKTopa"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-zinc-900/70 px-5 py-3 text-sm font-semibold text-zinc-50 transition-colors duration-200 hover:border-white/25 hover:bg-zinc-900"
+                className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-zinc-900/70 px-5 py-3 text-sm font-semibold text-zinc-50 transition-colors duration-300 hover:border-white hover:bg-white hover:text-zinc-950"
               >
                 <Youtube className="h-4 w-4" />
                 YouTube
@@ -262,7 +273,7 @@ export default function PortfolioDetails() {
                 href="mailto:tpaktopakycok@gmail.com"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-zinc-900/70 px-5 py-3 text-sm font-semibold text-zinc-50 transition-colors duration-200 hover:border-white/25 hover:bg-zinc-900"
+                className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-zinc-900/70 px-5 py-3 text-sm font-semibold text-zinc-50 transition-colors duration-300 hover:border-white hover:bg-white hover:text-zinc-950"
               >
                 <Mail className="h-4 w-4" />
                 Email

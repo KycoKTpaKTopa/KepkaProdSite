@@ -1,5 +1,6 @@
 import { GraduationCap, Sparkles, Clapperboard } from 'lucide-react';
 import Reveal from './Reveal';
+import SpotlightCard from './ui/SpotlightCard';
 
 const groups = [
   {
@@ -43,27 +44,29 @@ export default function About() {
             </p>
           </Reveal>
 
-          <div className="space-y-5">
+          <div className="flex flex-col gap-3">
             {groups.map((group, i) => (
               <Reveal key={group.title} delay={120 + i * 80}>
-                <div className="rounded-2xl border border-white/10 bg-zinc-900/70 p-6 transition-colors duration-300 hover:border-white/25">
-                  <div className="flex items-center gap-2">
-                    <group.icon className="h-4 w-4 text-zinc-50" />
-                    <h3 className="text-sm font-bold uppercase tracking-wider text-zinc-50">
-                      {group.title}
-                    </h3>
+                <SpotlightCard>
+                  <div className="p-5">
+                    <div className="flex items-center gap-2">
+                      <group.icon className="h-4 w-4 text-zinc-50" />
+                      <h3 className="text-sm font-bold uppercase tracking-wider text-zinc-50">
+                        {group.title}
+                      </h3>
+                    </div>
+                    <div className="mt-4 flex flex-wrap gap-2">
+                      {group.skills.map((skill) => (
+                        <span
+                          key={skill}
+                          className="rounded-full border border-white/10 bg-zinc-950/60 px-3.5 py-1.5 text-sm font-medium text-zinc-400 transition-colors duration-200 hover:border-white/25 hover:text-zinc-50"
+                        >
+                          {skill}
+                        </span>
+                      ))}
+                    </div>
                   </div>
-                  <div className="mt-4 flex flex-wrap gap-2">
-                    {group.skills.map((skill) => (
-                      <span
-                        key={skill}
-                        className="rounded-full border border-white/10 bg-zinc-950/60 px-3.5 py-1.5 text-sm font-medium text-zinc-400 transition-colors duration-200 hover:border-white/25 hover:text-zinc-50"
-                      >
-                        {skill}
-                      </span>
-                    ))}
-                  </div>
-                </div>
+                </SpotlightCard>
               </Reveal>
             ))}
           </div>
