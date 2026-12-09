@@ -5,17 +5,17 @@ const groups = [
   {
     icon: GraduationCap,
     title: 'Web & Code',
-    skills: ['React', 'TypeScript', 'Vite', 'Tailwind CSS', 'Python', 'Git'],
+    skills: ['React', 'TypeScript', 'Vite', 'Tailwind CSS', 'Python', 'GitHub Actions'],
   },
   {
     icon: Sparkles,
     title: 'AI & Bots',
-    skills: ['Telegram Bot API', 'LLM Integration', 'Prompt Engineering', 'Automation'],
+    skills: ['Telegram Bot API', 'LLM API', 'Python', 'Автоматизация'],
   },
   {
     icon: Clapperboard,
     title: 'Creative',
-    skills: ['Video Editing', 'UI/UX Prototyping'],
+    skills: ['Монтаж видео', 'Аудиодорожки', 'UI-прототипы'],
   },
 ];
 
@@ -31,17 +31,16 @@ export default function About() {
         <div className="mt-10 grid gap-10 md:grid-cols-2 md:gap-14">
           <Reveal delay={80}>
             <p className="text-base leading-relaxed text-steel sm:text-lg">
-              Я изучаю IT и параллельно собираю собственные проекты: веб-приложения на React и
-              TypeScript, а также Telegram-ботов, которые решают реальные задачи — от ролевых
-              игр до автоматизации рутины.
+              Я изучаю IT и практикуюсь в разработке: собираю учебные веб-приложения на React,
+              TypeScript и Vite, а также Telegram-ботов на Python.
             </p>
             <p className="mt-5 text-base leading-relaxed text-steel sm:text-lg">
-              Активно интегрирую LLM и AI-инструменты в рабочий процесс: подбираю промпты,
-              связываю модели с интерфейсами и превращаю нейросети в практичного помощника.
+              Работаю с API языковых моделей для небольших учебных задач: вызываю API,
+              обрабатываю ответы и добавляю их в интерфейсы или ботов.
             </p>
             <p className="mt-5 text-base leading-relaxed text-steel sm:text-lg">
-              Опыт монтажа видео дал мне сильное чувство визуального ритма и внимания к
-              деталям — это заметно в интерфейсах, которые я проектирую.
+              Есть практический опыт монтажа видео: подбор динамики кадра, работа со звуком
+              и базовая подготовка материалов для публикации.
             </p>
           </Reveal>
 

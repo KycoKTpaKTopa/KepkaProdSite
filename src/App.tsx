@@ -68,6 +68,7 @@ function App() {
     <Routes>
       <Route path="/" element={<HomePage />} />
       <Route path="/details" element={<DetailsPage />} />
+      <Route path="*" element={<HomePage />} />
     </Routes>
   );
 }

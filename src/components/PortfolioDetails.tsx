@@ -3,12 +3,10 @@ import {
   CheckCircle2,
   Clapperboard,
   Code2,
-  ExternalLink,
   Github,
   LayoutDashboard,
   Mail,
   Send,
-  Trophy,
   Youtube,
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
@@ -22,7 +20,7 @@ const projects = [
     category: 'Telegram Bot',
     title: 'Telegram RPG & Utility Bot',
     description:
-      'Бот для автоматизации игровых сессий и управления комьюнити: система бросков кубиков, ролевые механики и админ-панель.',
+      'Учебно-практический бот на Python для обработки команд и простых игровых сценариев.',
     tags: ['Python', 'Telegram API', 'SQLite'],
   },
   {
@@ -30,7 +28,7 @@ const projects = [
     category: 'AI',
     title: 'AI Workflow & Log Analyzer',
     description:
-      'Веб-инструмент для работы с LLM: разбор технических логов, генерация промптов и структурирование текста.',
+      'Учебный инструмент для отправки запросов к LLM API и структурированного отображения ответов.',
     tags: ['React', 'TypeScript', 'LLM API'],
   },
   {
@@ -38,7 +36,7 @@ const projects = [
     category: 'Web',
     title: 'kepka prod Portfolio & CI/CD',
     description:
-      'Адаптивный сайт-портфолио с монохромным UI, динамической навигацией и автоматизированным пайплайном проверки безопасности.',
+      'Адаптивный статический сайт-портфолио на React и Vite с простыми проверками в GitHub Actions.',
     tags: ['React', 'Vite', 'Tailwind', 'GitHub Actions'],
   },
   {
@@ -46,8 +44,8 @@ const projects = [
     category: 'Video',
     title: 'Video Editing & Motion Showcase',
     description:
-      'Подборка смонтированных роликов, работа со звуком, динамикой кадра и визуальным ритмом.',
-    tags: ['Premiere Pro', 'After Effects'],
+      'Практика монтажа учебных роликов: динамика кадра, работа со звуком и подготовка к публикации.',
+    tags: ['Монтаж видео', 'Звук', 'Подготовка контента'],
   },
 ];
 
@@ -75,21 +73,21 @@ const courses = [
 const achievements = [
   {
     icon: CheckCircle2,
-    title: 'Внедрение DevSecOps-практик',
+    title: 'Проверки в GitHub Actions',
     description:
-      'Настройка автоматического аудита зависимостей (npm audit) и статического анализа кода (SAST) в GitHub Actions.',
+      'Настройка учебного workflow для запуска проверок сборки и линтера при изменениях проекта.',
   },
   {
-    icon: Trophy,
-    title: 'Создание контента и видеомонтаж',
+    icon: Clapperboard,
+    title: 'Монтаж видео',
     description:
-      'Опыт полного цикла производства видеороликов: от сценария и монтажа до саунд-дизайна.',
+      'Практика монтажа учебных видеороликов и работы со звуковыми дорожками.',
   },
   {
     icon: CheckCircle2,
-    title: 'Настройка и администрирование',
+    title: 'Основы администрирования',
     description:
-      'Опыт развертывания игровых серверов, работы с сетями и Linux-окружением.',
+      'Практическое знакомство с сетями, Linux-окружением и настройкой учебных сервисов.',
   },
 ];
 
@@ -112,7 +110,7 @@ export default function PortfolioDetails() {
               Портфолио и опыт
             </p>
             <h1 className="mt-4 max-w-3xl text-4xl font-extrabold tracking-tight sm:text-6xl">
-              Проекты, обучение и достижения
+              Проекты, обучение и практический опыт
             </h1>
             <p className="mt-5 max-w-2xl text-base leading-relaxed text-white/75 sm:text-lg">
               Подробный обзор моих практических навыков в IT, разработке и креативе
@@ -156,24 +154,6 @@ export default function PortfolioDetails() {
                       </span>
                     ))}
                   </div>
-                  <div className="mt-6 flex gap-2 border-t border-ink/10 pt-5">
-                    <a
-                      href={githubUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-ink px-4 py-2.5 text-sm font-semibold text-white transition-colors duration-200 hover:bg-black"
-                    >
-                      <Github className="h-4 w-4" />
-                      GitHub
-                    </a>
-                    <Link
-                      to="/"
-                      className="inline-flex flex-1 items-center justify-center gap-2 rounded-full border border-ink/20 px-4 py-2.5 text-sm font-semibold text-ink transition-colors duration-200 hover:border-ink hover:bg-ink hover:text-white"
-                    >
-                      Демо
-                      <ExternalLink className="h-3.5 w-3.5" />
-                    </Link>
-                  </div>
                 </article>
               </Reveal>
             ))}
@@ -186,7 +166,7 @@ export default function PortfolioDetails() {
           <Reveal>
             <p className="text-sm font-semibold uppercase tracking-[0.2em] text-steel">02</p>
             <h2 className="mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl">
-              Обучение и пройденные курсы
+              Обучение и направления практики
             </h2>
           </Reveal>
           <div className="mt-10 grid gap-6 md:grid-cols-2">

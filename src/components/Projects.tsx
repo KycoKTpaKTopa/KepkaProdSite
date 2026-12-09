@@ -1,4 +1,4 @@
-import { Code2, ExternalLink } from 'lucide-react';
+import { Code2 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import Reveal from './Reveal';
 
@@ -6,19 +6,19 @@ const projects = [
   {
     title: 'Telegram RPG & Utility Bot',
     description:
-      'Многофункциональный бот для ролевых игр и комьюнити со сложной системой бросков кубиков, статистикой и автоматизацией.',
+      'Учебно-практический бот на Python: обработка команд, работа с данными и основы автоматизации.',
     tags: ['Python', 'Telegram API', 'Automation'],
   },
   {
     title: 'AI Workflow & Web Dashboard',
     description:
-      'Веб-интерфейс для работы с языковыми моделями, анализа логов и генерации контента.',
-    tags: ['React', 'TypeScript', 'AI API'],
+      'Учебный веб-интерфейс для отправки запросов к LLM API и отображения ответов.',
+    tags: ['React', 'TypeScript', 'LLM API'],
   },
   {
     title: 'kepka prod Portfolio',
     description:
-      'Минималистичный адаптивный сайт-визитка с настроенным CI/CD и сканерами безопасности.',
+      'Адаптивный статический сайт-визитка с простыми проверками в GitHub Actions.',
     tags: ['Vite', 'Tailwind', 'GitHub Actions'],
   },
 ];
@@ -54,16 +54,9 @@ export default function Projects() {
                 <div className="mt-5 flex gap-2 border-t border-ink/10 pt-5">
                   <Link
                     to="/details"
-                    className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-ink px-4 py-2 text-sm font-semibold text-white transition-colors duration-200 hover:bg-black"
+                    className="inline-flex w-full items-center justify-center rounded-full bg-ink px-4 py-2 text-sm font-semibold text-white transition-colors duration-200 hover:bg-black"
                   >
                     Подробнее
-                  </Link>
-                  <Link
-                    to="/details"
-                    className="inline-flex flex-1 items-center justify-center gap-2 rounded-full border border-ink/20 px-4 py-2 text-sm font-semibold text-ink transition-colors duration-200 hover:border-ink hover:bg-ink hover:text-white"
-                  >
-                    <ExternalLink className="h-4 w-4" />
-                    Демо
                   </Link>
                 </div>
               </article>

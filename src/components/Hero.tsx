@@ -18,9 +18,9 @@ export default function Hero() {
         </Reveal>
 
         <Reveal delay={80}>
-          <div className="mt-8 flex items-center gap-3">
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
             <h1 className="text-4xl font-extrabold tracking-tight text-white sm:text-5xl">Кепка</h1>
-            <span className="rounded-full border border-white/40 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-white/90">
+            <span className="rounded-full border border-white/60 bg-white/15 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-white">
               kepka prod
             </span>
           </div>
@@ -28,15 +28,14 @@ export default function Hero() {
 
         <Reveal delay={140}>
           <p className="mt-4 text-base font-medium text-white/90 sm:text-lg">
-            IT-студент • Веб-разработка, AI-интеграции и Telegram-боты
+            IT-студент • Веб-разработка, работа с LLM API и Telegram-боты
           </p>
         </Reveal>
 
         <Reveal delay={200}>
           <p className="mt-4 max-w-2xl text-sm leading-relaxed text-white/75 sm:text-base">
-            Создаю быстрые веб-интерфейсы, автоматизирую рутину с помощью нейросетей и
-            разрабатываю функциональных ботов. В свободное время монтирую видео и погружаюсь
-            в геймдев.
+            Изучаю и создаю веб-интерфейсы, Telegram-ботов и небольшие инструменты с Python
+            и API языковых моделей. Практикуюсь в React, TypeScript и монтаже видео.
           </p>
         </Reveal>
 

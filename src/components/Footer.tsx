@@ -29,7 +29,7 @@ export default function Footer() {
     <footer className="bg-ink text-white">
       <div className="mx-auto max-w-5xl px-5 py-8 sm:px-8">
         <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-sm text-white/70">© 2026 kepka prod (Кепка). Built with React &amp; Vite.</p>
+          <p className="text-sm text-white/70">© 2026 kepka prod (Кепка). Статический сайт на React и Vite.</p>
           <div className="flex flex-wrap items-center gap-2">
             {footerLinks.map((link) => (
               <a

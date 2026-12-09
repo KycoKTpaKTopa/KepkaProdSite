@@ -27,8 +27,13 @@ export default function Navbar() {
       }`}
     >
       <nav className="mx-auto flex max-w-5xl items-center justify-between gap-2 px-3 py-4 sm:px-8">
-        <Link to="/" className="whitespace-nowrap text-sm font-extrabold tracking-tight sm:text-base">
-          kepka<span className="text-steel"> prod</span>
+        <Link
+          to="/"
+          className={`whitespace-nowrap text-sm font-extrabold tracking-tight sm:text-base ${
+            scrolled ? 'text-ink' : 'text-white'
+          }`}
+        >
+          kepka<span className={scrolled ? 'text-steel' : 'text-white/80'}> prod</span>
         </Link>
         <div className="flex items-center gap-1 sm:gap-2">
           <div className="hidden items-center gap-1 sm:flex sm:gap-2">
@@ -36,7 +41,11 @@ export default function Navbar() {
               <Link
                 key={link.href}
                 to={{ pathname: '/', hash: link.href }}
-                className="whitespace-nowrap rounded-full px-3 py-1.5 text-sm font-medium text-steel transition-colors duration-200 hover:bg-mist hover:text-ink sm:px-4"
+                className={`whitespace-nowrap rounded-full px-3 py-1.5 text-sm font-medium transition-colors duration-200 sm:px-4 ${
+                  scrolled
+                    ? 'text-steel hover:bg-mist hover:text-ink'
+                    : 'text-white/90 hover:bg-white/15 hover:text-white'
+                }`}
               >
                 {link.label}
               </Link>
