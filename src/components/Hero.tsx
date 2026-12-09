@@ -17,17 +17,13 @@ export default function Hero() {
           </span>
         </Reveal>
 
-        <Reveal delay={80}>
-          <h1 className="mt-6 text-4xl font-bold tracking-tight text-zinc-50 sm:text-5xl md:text-6xl">
-            Кепка
-          </h1>
-        </Reveal>
+        <h1 className="mt-6 text-4xl font-bold tracking-tight text-zinc-50 sm:text-5xl md:text-6xl">
+          Кепка
+        </h1>
 
-        <Reveal delay={140}>
-          <p className="mt-4 text-base font-semibold text-zinc-50 sm:text-xl">
-            IT-студент • Веб-разработка, работа с LLM API и Telegram-боты
-          </p>
-        </Reveal>
+        <p className="mt-4 text-base font-semibold text-zinc-50 sm:text-xl">
+          IT-студент • Веб-разработка, работа с LLM API и Telegram-боты
+        </p>
 
         <Reveal delay={200}>
           <p className="mt-4 max-w-2xl text-sm leading-relaxed text-zinc-400 sm:text-base">
