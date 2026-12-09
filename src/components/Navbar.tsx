@@ -8,32 +8,16 @@ const links = [
 ];
 
 export default function Navbar() {
-  const [scrolled, setScrolled] = useState(false);
   const location = useLocation();
 
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8);
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
-
   return (
-    <header
-      className={`fixed top-0 inset-x-0 z-50 border-b transition-all duration-300 ${
-        scrolled
-          ? 'bg-paper/90 backdrop-blur border-ink/10'
-          : 'bg-transparent border-transparent'
-      }`}
-    >
-      <nav className="mx-auto flex max-w-5xl items-center justify-between gap-2 px-3 py-4 sm:px-8">
+    <header className="fixed top-0 inset-x-0 z-50 border-b border-white/5 bg-zinc-950/80 backdrop-blur-md">
+      <nav className="mx-auto flex max-w-5xl items-center justify-between gap-2 px-6 py-4">
         <Link
           to="/"
-          className={`whitespace-nowrap text-sm font-extrabold tracking-tight sm:text-base ${
-            scrolled ? 'text-ink' : 'text-white'
-          }`}
+          className="whitespace-nowrap text-sm font-bold tracking-tight text-zinc-50 sm:text-base"
         >
-          kepka<span className={scrolled ? 'text-steel' : 'text-white/80'}> prod</span>
+          kepka<span className="text-zinc-400"> prod</span>
         </Link>
         <div className="flex items-center gap-1 sm:gap-2">
           <div className="hidden items-center gap-1 sm:flex sm:gap-2">
@@ -41,11 +25,7 @@ export default function Navbar() {
               <Link
                 key={link.href}
                 to={{ pathname: '/', hash: link.href }}
-                className={`whitespace-nowrap rounded-full px-3 py-1.5 text-sm font-medium transition-colors duration-200 sm:px-4 ${
-                  scrolled
-                    ? 'text-steel hover:bg-mist hover:text-ink'
-                    : 'text-white/90 hover:bg-white/15 hover:text-white'
-                }`}
+                className="whitespace-nowrap rounded-full px-3 py-1.5 text-sm font-medium text-zinc-400 transition-colors duration-200 hover:bg-white/10 hover:text-zinc-50 sm:px-4"
               >
                 {link.label}
               </Link>
@@ -53,11 +33,7 @@ export default function Navbar() {
           </div>
           <Link
             to="/details"
-            className={`whitespace-nowrap rounded-full px-2.5 py-1.5 text-xs font-semibold transition-colors duration-200 sm:px-4 sm:text-sm ${
-              location.pathname === '/details'
-                ? 'bg-ink text-white'
-                : 'bg-ink text-white hover:bg-black'
-            }`}
+            className="whitespace-nowrap rounded-full bg-white px-2.5 py-1.5 text-xs font-semibold text-zinc-950 transition-colors duration-200 hover:bg-zinc-200 sm:px-4 sm:text-sm"
           >
             Подробнее
           </Link>

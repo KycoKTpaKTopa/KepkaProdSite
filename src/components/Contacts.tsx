@@ -1,5 +1,6 @@
-import { Github, Mail, Send, Youtube } from 'lucide-react';
+import { ArrowUpRight, Github, Mail, Send, Youtube } from 'lucide-react';
 import Reveal from './Reveal';
+import SpotlightCard from './ui/SpotlightCard';
 
 const contactLinks = [
   {
@@ -26,44 +27,31 @@ const contactLinks = [
 
 export default function Contacts() {
   return (
-    <section id="contacts" className="bg-paper">
-      <div className="mx-auto max-w-5xl px-5 py-20 sm:px-8 sm:py-28">
+    <section id="contacts" className="bg-zinc-950">
+      <div className="mx-auto max-w-5xl px-6 py-20 sm:py-28">
         <Reveal>
-          <h2 className="text-3xl font-extrabold tracking-tight sm:text-4xl">Контакты</h2>
-          <div className="mt-4 h-1 w-12 rounded-full bg-ink" />
+          <h2 className="text-3xl font-bold tracking-tight text-zinc-50 sm:text-4xl">Контакты</h2>
         </Reveal>
 
-        <div className="mt-10 grid gap-10 md:grid-cols-2 md:gap-14">
-          <Reveal delay={80}>
-            <p className="text-base leading-relaxed text-steel sm:text-lg">
-              Связаться со мной можно напрямую по Telegram или Email. Код, публикации и видео
-              доступны на GitHub и YouTube.
-            </p>
-            <div className="mt-6 flex flex-col gap-3">
-              {contactLinks.map((link) => (
+        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {contactLinks.map((link, i) => (
+            <Reveal key={link.label} delay={80 + i * 70} className="h-full">
+              <SpotlightCard className="h-full">
                 <a
-                  key={link.label}
                   href={link.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group inline-flex w-fit items-center gap-3 rounded-full border border-ink/15 px-5 py-2.5 text-sm font-semibold text-ink transition-all duration-200 hover:border-ink hover:bg-ink hover:text-white"
+                  className="group flex h-full flex-col justify-between p-6"
                 >
-                  <link.icon className="h-4 w-4" />
-                  {link.label}
+                  <div className="flex items-center justify-between">
+                    <link.icon className="h-6 w-6 text-zinc-50" />
+                    <ArrowUpRight className="h-4 w-4 text-zinc-600 transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-zinc-50" />
+                  </div>
+                  <span className="mt-8 text-sm font-semibold text-zinc-50">{link.label}</span>
                 </a>
-              ))}
-            </div>
-          </Reveal>
-
-          <Reveal delay={140}>
-            <div className="rounded-2xl border border-ink/10 bg-mist p-6 sm:p-8">
-              <h3 className="text-lg font-bold">О сайте</h3>
-              <p className="mt-3 text-sm leading-relaxed text-steel sm:text-base">
-                Это статический сайт, размещённый на GitHub Pages. Форма обратной связи не
-                используется: для связи есть прямые ссылки рядом.
-              </p>
-            </div>
-          </Reveal>
+              </SpotlightCard>
+            </Reveal>
+          ))}
         </div>
       </div>
     </section>
