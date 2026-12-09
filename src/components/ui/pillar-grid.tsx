@@ -14,7 +14,7 @@ export function PillarGrid({ className = "" }: PillarGridProps) {
     const ctx = canvas.getContext("2d", { alpha: false });
     if (!ctx) return;
 
-    let animationFrameId: number;
+    let animationFrameId: number | undefined;
     let isVisible = true;
     let width = 0;
     let height = 0;
@@ -23,7 +23,7 @@ export function PillarGrid({ className = "" }: PillarGridProps) {
 
     const handleResize = () => {
       const parent = canvas.parentElement;
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const dpr = 1;
       width = parent ? parent.clientWidth : window.innerWidth;
       height = parent ? parent.clientHeight : window.innerHeight;
       canvas.width = width * dpr;
@@ -122,10 +122,13 @@ export function PillarGrid({ className = "" }: PillarGridProps) {
       }
     };
 
-    render();
+    const animationStartTimeoutId = window.setTimeout(() => {
+      animationFrameId = requestAnimationFrame(render);
+    }, 150);
 
     return () => {
-      cancelAnimationFrame(animationFrameId);
+      window.clearTimeout(animationStartTimeoutId);
+      if (animationFrameId !== undefined) cancelAnimationFrame(animationFrameId);
       observer.disconnect();
       window.removeEventListener("resize", handleResize);
       window.removeEventListener("mousemove", handleMouseMove);
