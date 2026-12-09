@@ -93,62 +93,64 @@ const achievements = [
 
 export default function PortfolioDetails() {
   return (
-    <div className="bg-paper">
-      <section className="bg-steel pt-32 text-white sm:pt-40">
-        <div className="mx-auto max-w-5xl px-5 pb-20 sm:px-8 sm:pb-24">
+    <div className="bg-zinc-950">
+      <section className="pt-32 sm:pt-40">
+        <div className="mx-auto max-w-5xl px-6 pb-20 sm:pb-24">
           <Reveal>
             <Link
               to="/"
-              className="inline-flex items-center gap-2 rounded-full border border-white/40 px-4 py-2 text-sm font-semibold text-white transition-colors duration-200 hover:bg-white hover:text-ink"
+              className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-zinc-900/70 px-4 py-2 text-sm font-semibold text-zinc-50 transition-colors duration-200 hover:border-white/25 hover:bg-zinc-900"
             >
               <ArrowLeft className="h-4 w-4" />
               На главную
             </Link>
           </Reveal>
           <Reveal delay={80}>
-            <p className="mt-12 text-sm font-semibold uppercase tracking-[0.2em] text-white/65">
+            <p className="mt-12 text-sm font-semibold uppercase tracking-[0.2em] text-zinc-400">
               Портфолио и опыт
             </p>
-            <h1 className="mt-4 max-w-3xl text-4xl font-extrabold tracking-tight sm:text-6xl">
+            <h1 className="mt-4 max-w-3xl text-4xl font-bold tracking-tight text-zinc-50 sm:text-6xl">
               Проекты, обучение и практический опыт
             </h1>
-            <p className="mt-5 max-w-2xl text-base leading-relaxed text-white/75 sm:text-lg">
+            <p className="mt-5 max-w-2xl text-base leading-relaxed text-zinc-400 sm:text-lg">
               Подробный обзор моих практических навыков в IT, разработке и креативе
             </p>
           </Reveal>
         </div>
       </section>
 
-      <section className="bg-mist">
-        <div className="mx-auto max-w-5xl px-5 py-20 sm:px-8 sm:py-28">
+      <section>
+        <div className="mx-auto max-w-5xl px-6 py-20 sm:py-28">
           <Reveal>
-            <p className="text-sm font-semibold uppercase tracking-[0.2em] text-steel">01</p>
-            <h2 className="mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl">
+            <p className="text-sm font-semibold uppercase tracking-[0.2em] text-zinc-400">01</p>
+            <h2 className="mt-2 text-3xl font-bold tracking-tight text-zinc-50 sm:text-4xl">
               Расширенные проекты
             </h2>
           </Reveal>
 
           <div className="mt-10 grid gap-6 md:grid-cols-2">
             {projects.map((project, index) => (
-              <Reveal key={project.title} delay={70 + index * 60}>
-                <article className="group flex h-full flex-col rounded-2xl border border-ink/10 bg-paper p-6 transition-all duration-300 hover:-translate-y-1 hover:border-ink hover:shadow-xl sm:p-7">
+              <Reveal key={project.title} delay={70 + index * 60} className="h-full">
+                <article className="group flex h-full flex-col rounded-2xl border border-white/10 bg-zinc-900/70 p-6 transition-all duration-300 hover:-translate-y-1 hover:border-white/25 sm:p-7">
                   <div className="flex items-start justify-between gap-4">
-                    <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-ink text-white">
+                    <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-white/10 bg-zinc-950 text-zinc-50">
                       <project.icon className="h-5 w-5" />
                     </div>
-                    <span className="rounded-full border border-ink/15 bg-mist px-3 py-1 text-xs font-bold uppercase tracking-wider text-ink">
+                    <span className="rounded-full border border-white/10 px-3 py-1 text-xs font-bold uppercase tracking-wider text-zinc-400">
                       {project.category}
                     </span>
                   </div>
-                  <h3 className="mt-6 text-xl font-bold leading-snug">{project.title}</h3>
-                  <p className="mt-3 flex-1 text-sm leading-relaxed text-steel">
+                  <h3 className="mt-6 text-xl font-bold leading-snug text-zinc-50">
+                    {project.title}
+                  </h3>
+                  <p className="mt-3 flex-1 text-sm leading-relaxed text-zinc-400">
                     {project.description}
                   </p>
                   <div className="mt-5 flex flex-wrap gap-2">
                     {project.tags.map((tag) => (
                       <span
                         key={tag}
-                        className="rounded-full bg-mist px-3 py-1.5 text-xs font-semibold text-ink"
+                        className="rounded-full border border-white/10 bg-zinc-950/60 px-3 py-1.5 text-xs font-semibold text-zinc-400"
                       >
                         {tag}
                       </span>
@@ -161,26 +163,28 @@ export default function PortfolioDetails() {
         </div>
       </section>
 
-      <section className="bg-paper">
-        <div className="mx-auto max-w-5xl px-5 py-20 sm:px-8 sm:py-28">
+      <section>
+        <div className="mx-auto max-w-5xl px-6 py-20 sm:py-28">
           <Reveal>
-            <p className="text-sm font-semibold uppercase tracking-[0.2em] text-steel">02</p>
-            <h2 className="mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl">
+            <p className="text-sm font-semibold uppercase tracking-[0.2em] text-zinc-400">02</p>
+            <h2 className="mt-2 text-3xl font-bold tracking-tight text-zinc-50 sm:text-4xl">
               Обучение и направления практики
             </h2>
           </Reveal>
           <div className="mt-10 grid gap-6 md:grid-cols-2">
             {courses.map((course, index) => (
-              <Reveal key={course.title} delay={70 + index * 70}>
-                <article className="rounded-2xl border border-ink/10 bg-mist p-6 transition-all duration-300 hover:-translate-y-1 hover:border-ink hover:bg-paper hover:shadow-lg">
+              <Reveal key={course.title} delay={70 + index * 70} className="h-full">
+                <article className="h-full rounded-2xl border border-white/10 bg-zinc-900/70 p-6 transition-all duration-300 hover:-translate-y-1 hover:border-white/25">
                   <div className="flex items-center justify-between gap-4">
-                    <span className="rounded-full bg-ink px-3 py-1 text-xs font-bold uppercase tracking-wider text-white">
+                    <span className="rounded-full bg-white px-3 py-1 text-xs font-bold uppercase tracking-wider text-zinc-950">
                       {course.status}
                     </span>
-                    <span className="text-sm font-bold text-steel">0{index + 1}</span>
+                    <span className="text-sm font-bold text-zinc-400">0{index + 1}</span>
                   </div>
-                  <h3 className="mt-8 text-lg font-bold leading-snug">{course.title}</h3>
-                  <p className="mt-3 text-sm leading-relaxed text-steel">{course.description}</p>
+                  <h3 className="mt-8 text-lg font-bold leading-snug text-zinc-50">
+                    {course.title}
+                  </h3>
+                  <p className="mt-3 text-sm leading-relaxed text-zinc-400">{course.description}</p>
                 </article>
               </Reveal>
             ))}
@@ -188,21 +192,25 @@ export default function PortfolioDetails() {
         </div>
       </section>
 
-      <section className="bg-mist">
-        <div className="mx-auto max-w-5xl px-5 py-20 sm:px-8 sm:py-28">
+      <section>
+        <div className="mx-auto max-w-5xl px-6 py-20 sm:py-28">
           <Reveal>
-            <p className="text-sm font-semibold uppercase tracking-[0.2em] text-steel">03</p>
-            <h2 className="mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl">
+            <p className="text-sm font-semibold uppercase tracking-[0.2em] text-zinc-400">03</p>
+            <h2 className="mt-2 text-3xl font-bold tracking-tight text-zinc-50 sm:text-4xl">
               Практические достижения и бэкграунд
             </h2>
           </Reveal>
           <div className="mt-10 grid gap-4 md:grid-cols-3">
             {achievements.map((achievement, index) => (
-              <Reveal key={achievement.title} delay={70 + index * 70}>
-                <article className="h-full rounded-2xl border border-ink/10 bg-paper p-6 transition-all duration-300 hover:-translate-y-1 hover:border-ink hover:shadow-lg">
-                  <achievement.icon className="h-7 w-7 text-ink" />
-                  <h3 className="mt-6 text-lg font-bold leading-snug">{achievement.title}</h3>
-                  <p className="mt-3 text-sm leading-relaxed text-steel">{achievement.description}</p>
+              <Reveal key={achievement.title} delay={70 + index * 70} className="h-full">
+                <article className="h-full rounded-2xl border border-white/10 bg-zinc-900/70 p-6 transition-all duration-300 hover:-translate-y-1 hover:border-white/25">
+                  <achievement.icon className="h-7 w-7 text-zinc-50" />
+                  <h3 className="mt-6 text-lg font-bold leading-snug text-zinc-50">
+                    {achievement.title}
+                  </h3>
+                  <p className="mt-3 text-sm leading-relaxed text-zinc-400">
+                    {achievement.description}
+                  </p>
                 </article>
               </Reveal>
             ))}
@@ -210,14 +218,14 @@ export default function PortfolioDetails() {
         </div>
       </section>
 
-      <section className="bg-paper">
-        <div className="mx-auto max-w-5xl px-5 py-20 sm:px-8 sm:py-28">
+      <section>
+        <div className="mx-auto max-w-5xl px-6 py-20 sm:py-28">
           <Reveal>
-            <p className="text-sm font-semibold uppercase tracking-[0.2em] text-steel">04</p>
-            <h2 className="mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl">
+            <p className="text-sm font-semibold uppercase tracking-[0.2em] text-zinc-400">04</p>
+            <h2 className="mt-2 text-3xl font-bold tracking-tight text-zinc-50 sm:text-4xl">
               Соцсети и площадки
             </h2>
-            <p className="mt-4 max-w-xl text-base leading-relaxed text-steel">
+            <p className="mt-4 max-w-xl text-base leading-relaxed text-zinc-400">
               Быстрый способ связаться, посмотреть код или открыть площадку с работами.
             </p>
           </Reveal>
@@ -227,7 +235,7 @@ export default function PortfolioDetails() {
                 href="https://t.me/kycoktpaktopa"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full bg-ink px-5 py-3 text-sm font-semibold text-white transition-colors duration-200 hover:bg-black"
+                className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-3 text-sm font-semibold text-zinc-950 transition-colors duration-200 hover:bg-zinc-200"
               >
                 <Send className="h-4 w-4" />
                 Telegram
@@ -236,7 +244,7 @@ export default function PortfolioDetails() {
                 href={githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full border border-ink/20 bg-paper px-5 py-3 text-sm font-semibold text-ink transition-colors duration-200 hover:border-ink hover:bg-ink hover:text-white"
+                className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-zinc-900/70 px-5 py-3 text-sm font-semibold text-zinc-50 transition-colors duration-200 hover:border-white/25 hover:bg-zinc-900"
               >
                 <Github className="h-4 w-4" />
                 GitHub
@@ -245,7 +253,7 @@ export default function PortfolioDetails() {
                 href="https://www.youtube.com/@KycoKTpaKTopa"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full border border-ink/20 bg-paper px-5 py-3 text-sm font-semibold text-ink transition-colors duration-200 hover:border-ink hover:bg-ink hover:text-white"
+                className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-zinc-900/70 px-5 py-3 text-sm font-semibold text-zinc-50 transition-colors duration-200 hover:border-white/25 hover:bg-zinc-900"
               >
                 <Youtube className="h-4 w-4" />
                 YouTube
@@ -254,7 +262,7 @@ export default function PortfolioDetails() {
                 href="mailto:tpaktopakycok@gmail.com"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full border border-ink/20 bg-paper px-5 py-3 text-sm font-semibold text-ink transition-colors duration-200 hover:border-ink hover:bg-ink hover:text-white"
+                className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-zinc-900/70 px-5 py-3 text-sm font-semibold text-zinc-50 transition-colors duration-200 hover:border-white/25 hover:bg-zinc-900"
               >
                 <Mail className="h-4 w-4" />
                 Email

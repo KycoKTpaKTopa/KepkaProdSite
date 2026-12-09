@@ -26,10 +26,12 @@ const footerLinks = [
 
 export default function Footer() {
   return (
-    <footer className="bg-ink text-white">
-      <div className="mx-auto max-w-5xl px-5 py-8 sm:px-8">
+    <footer className="border-t border-white/5 bg-zinc-950">
+      <div className="mx-auto max-w-5xl px-6 py-8">
         <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-sm text-white/70">© 2026 kepka prod (Кепка). Статический сайт на React и Vite.</p>
+          <p className="text-sm text-zinc-400">
+            © 2026 kepka prod (Кепка). Статический сайт на React и Vite.
+          </p>
           <div className="flex flex-wrap items-center gap-2">
             {footerLinks.map((link) => (
               <a
@@ -38,7 +40,7 @@ export default function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={link.label}
-                className="inline-flex items-center gap-2 rounded-full border border-white/20 px-3.5 py-2 text-xs font-semibold text-white/80 transition-colors duration-200 hover:border-white hover:text-white"
+                className="inline-flex items-center gap-2 rounded-full border border-white/10 px-3.5 py-2 text-xs font-semibold text-zinc-400 transition-colors duration-200 hover:border-white/25 hover:text-zinc-50"
               >
                 <link.icon className="h-3.5 w-3.5" />
                 {link.label}
@@ -46,14 +48,17 @@ export default function Footer() {
             ))}
             <Link
               to="/details"
-              className="rounded-full bg-white px-3.5 py-2 text-xs font-semibold text-ink transition-colors duration-200 hover:bg-white/85"
+              className="rounded-full bg-white px-3.5 py-2 text-xs font-semibold text-zinc-950 transition-colors duration-200 hover:bg-zinc-200"
             >
               Подробнее
             </Link>
           </div>
         </div>
-        <div className="mt-6 border-t border-white/15 pt-5">
-          <Link to="/" className="text-sm font-semibold text-white/80 transition-colors duration-200 hover:text-white">
+        <div className="mt-6 border-t border-white/10 pt-5">
+          <Link
+            to="/"
+            className="text-sm font-semibold text-zinc-400 transition-colors duration-200 hover:text-zinc-50"
+          >
             На главную
           </Link>
         </div>
